@@ -1,0 +1,162 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f5fa;
+    color: #252b40;
+}
+
+header {
+    background: #283593;
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #dce1ff;
+}
+
+main {
+    max-width: 1000px;
+    margin: 35px auto;
+    padding: 20px;
+}
+
+section {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #283593;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+input {
+    padding: 12px;
+    border: 1px solid #d5d9e5;
+    border-radius: 7px;
+    font-size: 15px;
+    width: 100%;
+}
+
+input:focus {
+    outline: none;
+    border-color: #3949ab;
+}
+
+.error-message {
+    color: #e53935;
+    font-size: 13px;
+    padding-left: 5px;
+    min-height: 0;
+}
+
+button {
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #3949ab;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1a237e;
+}
+
+.student-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.student-card {
+    background: #f8f9ff;
+    border: 1px solid #e0e4f0;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.student-card h3 {
+    color: #283593;
+    margin-bottom: 15px;
+}
+
+.student-card p {
+    margin-bottom: 9px;
+}
+
+.edit-form {
+    border-top: 1px solid #ddd;
+    margin-top: 18px;
+    padding-top: 15px;
+}
+
+.update-btn {
+    background: #00897b;
+}
+
+.update-btn:hover {
+    background: #00695c;
+}
+
+.delete-btn {
+    background: #e53935;
+}
+
+.delete-btn:hover {
+    background: #b71c1c;
+}
+
+.empty-message {
+    color: #777;
+    text-align: center;
+    padding: 20px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #777;
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 23px;
+    }
+
+    main {
+        padding: 12px;
+    }
+
+    section {
+        padding: 18px;
+    }
+}

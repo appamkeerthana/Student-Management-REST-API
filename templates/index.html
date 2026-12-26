@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>Student Management System</h1>
+        <p>Manage student records easily</p>
+    </header>
+
+    <main>
+
+        <section class="form-section">
+
+            <h2>Add New Student</h2>
+
+            <form action="/add-student" method="POST" id="studentForm">
+
+                <div class="input-group">
+                    <input type="text" name="name" placeholder="Enter student name" required>
+                </div>
+
+                <div class="input-group">
+                    <input
+                        type="text"
+                        name="course"
+                        id="course"
+                        placeholder="Enter course"
+                        required
+                    >
+                    <small id="courseError" class="error-message"></small>
+                </div>
+
+                <div class="input-group">
+                    <input
+                        type="number"
+                        name="year"
+                        placeholder="Enter year (1-4)"
+                        min="1"
+                        max="4"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Add Student</button>
+
+            </form>
+
+        </section>
+
+
+        <section class="students-section">
+
+            <h2>Student Records</h2>
+
+            {% if students %}
+
+            <div class="student-list">
+
+                {% for student in students %}
+
+                <div class="student-card">
+
+                    <h3>{{ student.name }}</h3>
+
+                    <p><strong>ID:</strong> {{ student.id }}</p>
+                    <p><strong>Course:</strong> {{ student.course }}</p>
+                    <p><strong>Year:</strong> {{ student.year }}</p>
+
+                    <form
+                        action="/update-student/{{ student.id }}"
+                        method="POST"
+                        class="edit-form"
+                    >
+
+                        <input
+                            type="text"
+                            name="name"
+                            value="{{ student.name }}"
+                            required
+                        >
+
+                        <div class="input-group">
+                            <input
+                                type="text"
+                                name="course"
+                                class="edit-course"
+                                value="{{ student.course }}"
+                                required
+                            >
+                            <small class="error-message"></small>
+                        </div>
+
+                        <input
+                            type="number"
+                            name="year"
+                            value="{{ student.year }}"
+                            min="1"
+                            max="4"
+                            required
+                        >
+
+                        <button type="submit" class="update-btn">Update</button>
+
+                    </form>
+
+                    <form action="/delete-student/{{ student.id }}" method="POST">
+                        <button type="submit" class="delete-btn">Delete</button>
+                    </form>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <p class="empty-message">No student records available.</p>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Student Management System | Built using Python Flask and SQLite</p>
+    </footer>
+
+    <script>
+        function setupCourseValidation(input, error) {
+            const pattern = /^[A-Za-z][A-Za-z &.-]*$/;
+
+            function validate() {
+                const value = input.value.trim();
+
+                if (value === "") {
+                    error.textContent = "";
+                    return true;
+                }
+
+                if (!pattern.test(value)) {
+                    error.textContent = "Course name must contain letters only.";
+                    return false;
+                }
+
+                error.textContent = "";
+                return true;
+            }
+
+            input.addEventListener("input", validate);
+
+            input.closest("form").addEventListener("submit", function(event) {
+                if (!validate()) {
+                    event.preventDefault();
+                    input.focus();
+                }
+            });
+        }
+
+        setupCourseValidation(
+            document.getElementById("course"),
+            document.getElementById("courseError")
+        );
+
+        document.querySelectorAll(".edit-course").forEach(function(input) {
+            setupCourseValidation(
+                input,
+                input.parentElement.querySelector(".error-message")
+            );
+        });
+    </script>
+
+</body>
+
+</html>
